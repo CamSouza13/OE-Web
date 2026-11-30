@@ -214,8 +214,8 @@ var _d=document.documentElement;_d.classList.add("js");setTimeout(function(){if(
  <div class="wrap inr">
   <p class="lbl rv">How to read the labels</p>
   <h2 class="rv">Tested is a narrower word than proven.</h2>
-  <p class="rv">Nothing on this page has had outside peer review, and all of it was built with
-   AI assistance and checked by the tests described here. Each label says exactly what stands behind an item, and no more.</p>
+  <p class="rv">Nothing on this page has had outside peer review. Each label says what stands behind
+   an item, and no more.</p>
   <ul class="rv">
    <li><b>Tested.</b> Automated tests pass, and the row names what the item was checked against.
     Where that is a published value or an exact solution, the row says which.</li>
