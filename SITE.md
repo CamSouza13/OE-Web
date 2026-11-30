@@ -342,3 +342,24 @@ lab.css resets the known ones. Look at the page after every sync.
 
 The deploy workflow copies lab/ into the site. The benchmark page links to the
 closedloop repository, which is a dead link until that repository is public.
+
+SECTION LAYOUT (November 2026)
+The large serif section headlines are gone. Every section used to open with a
+small label, a very large headline and a paragraph, and that repeated stack read
+as a template. The rules are at the end of oe.css under "Section layout".
+
+  - A section with a .hd2 block is a two-column grid from 1000px up. The .hd2
+    sits in a left rail, sticky, with the title at about 25px. Everything else
+    in the section goes in the right column and starts level with the title.
+    The grid is applied with :has(), so a browser without it falls back to one
+    column with the same small title.
+  - Page openers (.mast, .phero, .phd) carry the page name at about 42px with
+    the summary beside it. The only display-size type left is the home hero.
+  - Method steps (.mth), figures (.nums) and terms (.dl) are rows on hairlines.
+    Principles (.prin) are an open two-column list. Nothing is a boxed card.
+  - Section headlines are one sentence. The old two-part form, a bold lead-in
+    over a second line, was removed from every page and from the generators.
+
+When you add a section, use .wrap.sec with a .hd2 first and the content after
+it. Do not raise the title size to make a section feel important. Give it
+better content.

@@ -16,11 +16,7 @@
 body.lab{margin:0;padding:0;max-width:none;background:var(--bg);color:var(--t1);font-family:var(--sans);
  font-size:16px;line-height:1.68;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;overflow-x:hidden}
 
-/* ---------- masthead, same metrics as the live demo ---------- */
-.lab .mast{padding-block:clamp(60px,9vw,124px) clamp(38px,4.6vw,60px)}
-.lab .mast h1{font-family:var(--serif);font-weight:400;font-variation-settings:'opsz' 60;color:var(--ink);
- font-size:clamp(39px,5.4vw,72px);line-height:1.06;letter-spacing:-.014em;margin:24px 0 28px;max-width:17ch}
-.lab .mast .lede{color:var(--t1);font-size:clamp(16px,1.6vw,19px);max-width:46ch;line-height:1.55;margin:0}
+/* The masthead is the site's own .mast from oe.css. */
 .lab .foot{font-size:11.5px;color:var(--t2);line-height:1.6;max-width:82ch;margin:0;
  padding-block:clamp(28px,3.4vw,44px) clamp(66px,7.5vw,120px)}
 .lab .foot a{color:var(--grnd);border-bottom:1px solid rgba(20,67,47,.3)}
