@@ -258,12 +258,4 @@ TEAM = [
   "Modelling, biogeochemistry and aquaculture. Owns the engine and the science, and wrote the domain "
   "models behind each product.",
   "Land-based aquaculture, biogeochemical modelling, simulation-based inference."),
- ("Co-founder","Zachary Cowden",
-  "Biology and industry. Previously at Leidos, working on biomanufacturing for space. Runs the "
-  "bioprocess, digestion and life support domains.",
-  "Biomanufacturing, closed-loop life support, defence and government programmes."),
- ("Co-founder","Bernard Yong",
-  "Markets and operations. Previously at AWS, a lawyer by training, and a former adviser on UN "
-  "policy. Runs commercial structure, channel and the legal interface.",
-  "Enterprise commercial, contracts and data governance, international policy."),
 ]

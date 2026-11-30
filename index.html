@@ -75,7 +75,7 @@ var _d=document.documentElement;_d.classList.add("js");setTimeout(function(){if(
 <section class="wrap sec" id="why">
  <div class="hd2 rv">
   <p class="lbl">The problem</p>
-  <h2 class="dbl"><b>A gauge tells you what has already happened.</b> We forecast forward, thousands of futures at a time.</h2>
+  <h2>A gauge tells you what has already happened.</h2>
  </div>
  <p class="lede rv">By the time a reading crosses its limit, the system may have already exhausted the
   biological reserve that made recovery possible. The underlying state can deteriorate for days before
@@ -123,7 +123,7 @@ var _d=document.documentElement;_d.classList.add("js");setTimeout(function(){if(
     goes.</p></div>
   <div class="st"><i>02</i><h3>Decipher backwards</h3>
    <p>The estimator runs that model against the sensors already on site and works out the
-    things nothing measures directly, with an honest error bar, every cycle.</p></div>
+    things nothing measures directly, with an error bar, every cycle.</p></div>
   <div class="st"><i>03</i><h3>Forecast forward</h3>
    <p>Take that state and run it forward under whatever you are planning to do next. This is
     where the warning hours come from. You get a forecast with a confidence attached to it, not
@@ -141,7 +141,7 @@ var _d=document.documentElement;_d.classList.add("js");setTimeout(function(){if(
 <section class="wrap sec" id="products">
  <div class="hd2 rv">
   <p class="lbl">The products</p>
-  <h2 class="dbl"><b>Designed for closed biosystems in space.</b> Built to go further on the ground.</h2>
+  <h2>Four products on one estimator.</h2>
  </div>
  <p class="lede rv">Aquaculture operators get a product built around their systems and their
   decisions. Bioprocess operators get one built around theirs. The same core biological
@@ -288,10 +288,10 @@ var IO='IntersectionObserver' in window;
  function rnd(seed){var a=seed;return function(){a|=0;a=a+0x6D2B79F5|0;
   var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
  function build(W,H){
-  var narrow=W<680,i,s=[],
+  var narrow=W<680,tiny=W<430,i,s=[],
       L=6,R=narrow?18:26,
-      aX=L, aW=W*(narrow?0.25:0.23),
-      bX=W*(narrow?0.33:0.32), bW=W*(narrow?0.30:0.27),
+      aX=L, aW=W*(tiny?0.20:narrow?0.25:0.23),
+      bX=W*(tiny?0.27:narrow?0.33:0.32), bW=W*(tiny?0.50:narrow?0.30:0.27),
       cX=bX+bW+W*0.04, cW=W-R-cX,
       mid=H*0.5, fT=narrow?8:9.5;
   function txt(x,y,t,c,sz,an,ls){
@@ -303,7 +303,7 @@ var IO='IntersectionObserver' in window;
   rows.forEach(function(y,k){
    var r=rnd(11+k*7),d='';
    for(i=0;i<=44;i++){
-    var x=aX+38+i/44*(aW-38),
+    var x=aX+(tiny?30:38)+i/44*(aW-(tiny?30:38)),
         n=y+(r()-0.5)*(narrow?9:13)+Math.sin(i/5+k)*(narrow?2:3);
     d+=(i?'L':'M')+x.toFixed(1)+' '+n.toFixed(1);}
    s.push('<path class="dr" d="'+d+'" fill="none" stroke="#35619C" stroke-width="1.2" opacity=".8"/>');
@@ -320,8 +320,8 @@ var IO='IntersectionObserver' in window;
   var bh=narrow?66:74, bY=mid-bh/2;
   s.push('<rect x="'+bX.toFixed(1)+'" y="'+bY.toFixed(1)+'" width="'+bW.toFixed(1)+'" height="'+bh+
    '" fill="#F4F3EF" stroke="#14432F" stroke-width="1.2"/>');
-  txt(bX+bW/2,bY+(narrow?26:28),'MECHANISTIC MODEL','#0F1113',narrow?9:10.5,'middle',1.8);
-  txt(bX+bW/2,bY+(narrow?46:50),'BAYESIAN ESTIMATOR','#14432F',narrow?9:10.5,'middle',1.8);
+  txt(bX+bW/2,bY+(narrow?26:28),'MECHANISTIC MODEL','#0F1113',tiny?7.5:narrow?9:10.5,'middle',tiny?0.9:1.8);
+  txt(bX+bW/2,bY+(narrow?46:50),'BAYESIAN ESTIMATOR','#14432F',tiny?7.5:narrow?9:10.5,'middle',tiny?0.9:1.8);
   /* state out, then the forecast cone */
   var kink=cX+cW*0.42;
   s.push('<path class="dr" d="M'+(bX+bW).toFixed(1)+' '+mid.toFixed(1)+'L'+cX.toFixed(1)+' '+
@@ -333,7 +333,7 @@ var IO='IntersectionObserver' in window;
    mid.toFixed(1)+' '+(W-R).toFixed(1)+' '+(yEnd-spread).toFixed(1)+
    'L'+(W-R).toFixed(1)+' '+(yEnd+spread).toFixed(1)+'Q'+kink.toFixed(1)+' '+mid.toFixed(1)+' '+
    cX.toFixed(1)+' '+mid.toFixed(1)+'Z" fill="#2A7F55" opacity=".15"/>');
-  txt(cX,mid-(narrow?14:18),'ESTIMATED STATE','#14432F',fT,'start',1.6);
+  if(!tiny)txt(cX,mid-(narrow?14:18),'ESTIMATED STATE','#14432F',fT,'start',1.6);
   txt(W-R,yEnd+spread+(narrow?16:20),narrow?'FORECAST':'FORECAST, WITH UNCERTAINTY','#14432F',fT,'end',1.6);
   /* the packet */
   s.push('<g class="pk" style="--tx:'+(W-R-aX-38).toFixed(0)+'px"><circle cx="'+(aX+38)+'" cy="'+

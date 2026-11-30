@@ -15,10 +15,10 @@ HEAD=IDX[IDX.index('<link rel="stylesheet" href="assets/fonts.css">'):IDX.index(
 
 # what the estimator actually recovers, from domains.js
 PAYOFF={
- 'OE/01':'Biofilter capacity is, and nothing on site measures it.',
- 'OE/02':'Root feeding capacity is, and nothing on the bench measures it.',
- 'OE/03':'Culture productivity is, and no gauge in the plant reports it.',
- 'OE/04':'Scrubbing capacity is, and nothing in the cabin reports it.',
+ 'OE/01':'Nothing on a farm measures biofilter capacity.',
+ 'OE/02':'Nothing on the bench measures root feeding capacity.',
+ 'OE/03':'No gauge in the plant reports culture productivity.',
+ 'OE/04':'Nothing in the cabin reports scrubbing capacity.',
 }
 STATE={
  'OE/01':('Biofilter capacity','Ammonia is the reading you have. Biofilter capacity is what keeps ammonia down, and no instrument on a farm reports it. The engine carries the nitrogen loop, so it holds both at once and tells you which one moved first.'),
@@ -84,7 +84,7 @@ def page(p):
    <p class="lede">%(lede)s</p>
    <div class="acts">
     <a class="btn lg" href="evaluation.html">Request an evaluation <span class="ar">&rarr;</span></a>
-    <a class="btn lg lt" href="demo.html">Run it on a sample log <span class="ar">&rarr;</span></a>
+    <a class="btn lg gh" href="demo.html">Run it on a sample log <span class="ar">&rarr;</span></a>
    </div>
   </div>
   <figure class="fr rv zi" style="margin:0">
@@ -96,7 +96,7 @@ def page(p):
 <section class="wrap sec tight">
  <div class="hd2 rv">
   <p class="lbl">What it estimates</p>
-  <h2 class="dbl"><b>The reading you have is not the thing that fails.</b> %(payoff)s</h2>
+  <h2>%(payoff)s</h2>
  </div>
  <p class="lede rv">%(why)s</p>
  <div class="prin rv">

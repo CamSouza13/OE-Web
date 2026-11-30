@@ -302,7 +302,7 @@ def build():
 
     doc = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(BRAND)} — technical overview</title>
+<title>{e(BRAND)} · technical overview</title>
 <meta name="description" content="State estimation and forecasting for closed living systems.
 One engine across aquaculture, controlled agriculture, water, bioprocess and life support.">
 <meta name="theme-color" content="#F4F2ED">

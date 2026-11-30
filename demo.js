@@ -239,10 +239,10 @@ function render(card,d,rows){
       d.hiddenName.toLowerCase()+' had fallen <b>'+atAlert+'%</b> below the baseline this log '+
       'set for itself. By the time the gauge crossed, <b>'+atCross+'%</b> was gone.')+'</p>'+
      '<div class="two">'+
-      '<div><div class="big">'+(ec.none?'&mdash;':nice(ec.lead)+'<small>'+u+'</small>')+'</div>'+
+      '<div><div class="big">'+(ec.none?'None':nice(ec.lead)+'<small>'+u+'</small>')+'</div>'+
        '<div class="cap">'+(ec.none?'No usable warning on this run':
         'Warning ahead of the gauge')+'</div></div>'+
-      '<div><div class="big'+(ec.none?'':' grn')+'">'+(ec.none?'&mdash;':fmtUSD(ec.total))+'</div>'+
+      '<div><div class="big'+(ec.none?'':' grn')+'">'+(ec.none?'None':fmtUSD(ec.total))+'</div>'+
        '<div class="cap">'+(ec.none?'Nothing to value without a warning':
         'Modelled value of that warning')+'</div></div>'+
      '</div></div>'+
