@@ -632,3 +632,27 @@ footer{background:var(--bg);border-top:1px solid var(--ln)}
 .ftb .lg a{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
  color:var(--t3)}
 .ftb .lg a:hover{color:var(--ink)}
+
+/* ---------- research ---------- */
+/* The open-science page. Catalogue tables reuse .rec; these rules add the
+   name cell, the link cell and the group heading. */
+.rs h3.grp{font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;
+ color:var(--t3);font-weight:400;margin-top:clamp(44px,5vw,72px)}
+.rs h3.grp + .rec{margin-top:18px}
+.rs .rec td.nm{width:34%}
+.rs .rec td.nm b{display:block;color:var(--ink);font-weight:600;font-size:15.5px;letter-spacing:-.012em}
+.rs .rec td.nm span{display:block;color:var(--t2);font-size:12.8px;margin-top:5px;line-height:1.55}
+.rs .rec td.ck{color:var(--t2);font-size:12.8px}
+.rs .rec td.go{white-space:nowrap;text-align:right}
+.rs .rec td.go a,.rs a.tx{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+ color:var(--grnd);border-bottom:1px solid rgba(20,67,47,.3);padding-bottom:2px;transition:border-color .2s}
+.rs .rec td.go a:hover,.rs a.tx:hover{border-color:var(--grnd)}
+.rs .rec td.go .na{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--t3)}
+.rs .st2.dr{color:var(--alr);border-color:rgba(165,74,28,.34)}
+.rs .cite{font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--t1);background:var(--card);
+ border:1px solid var(--ln);padding:18px 20px;margin-top:22px;max-width:76ch}
+.phd .acts .btn.gh{background:transparent}
+@media(max-width:780px){
+ .rs .rec td.nm{width:auto}
+ .rs .rec td.go{text-align:left}
+}

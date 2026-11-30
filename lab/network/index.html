@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/oe.css">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network analysis · Orbital Ecology</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 1000px; padding: 24px 16px 64px; }
+  h1 { font-size: 1.5rem; margin: 0 0 8px; } h2 { font-size: 1.1rem; margin: 28px 0 8px; }
+  label { display: block; font-size: 14px; margin-top: 10px; }
+  textarea, input { font: 13px/1.4 ui-monospace, monospace; width: 100%; box-sizing: border-box; padding: 6px 8px; }
+  button { font: inherit; padding: 7px 14px; cursor: pointer; }
+  .actions { margin: 16px 0; display: flex; gap: 8px; flex-wrap: wrap; }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 14px; margin-bottom: 8px; }
+  th, td { text-align: left; padding: 5px 10px; border-bottom: 1px solid rgba(128,128,128,.35); white-space: nowrap; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 32px; }
+  #error { font-weight: 600; margin: 8px 0; } .note { font-size: 14px; opacity: .85; }
+</style>
+<meta name="description" content="Throughflow, cycling and ascendency for a steady-state compartment model.">
+<link rel="canonical" href="https://orbitalecology.com/lab/network/">
+<meta property="og:title" content="Orbital Ecology · Network analysis">
+<meta property="og:description" content="Throughflow, cycling and ascendency for a steady-state compartment model.">
+<meta property="og:image" content="https://orbitalecology.com/assets/share-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon-512.png">
+<link rel="stylesheet" href="../../assets/lab.css">
+</head>
+<body class="lab">
+<header class="nav" id="nav"><div class="nv">
+ <a class="wm" href="../../index.html" aria-label="Orbital Ecology">
+  <img class="mk" src="../../assets/mark-ink.png" alt="">
+  <img class="wd" src="../../assets/wordmark-ink.png" alt="Orbital Ecology"></a>
+ <nav class="lk" aria-label="Primary">
+  <a class="n" href="../../index.html#products">Products</a>
+  <a class="n" href="../../philosophy.html">Philosophy</a>
+  <a class="n keep" href="../../demo.html">Live demo</a>
+  <a class="n" href="../../index.html#record">Validation</a>
+  <a class="n" href="../../research.html">Research</a>
+  <a class="n" href="../../team.html">Team</a>
+  
+  <a class="btn nav-cta" href="../../evaluation.html"><span class="lg2">Request an evaluation</span><span class="sm">Evaluation</span><span class="ar">&rarr;</span></a>
+ </nav>
+</div></header>
+<main>
+<div class="wrap mast">
+ <p class="lbl">Open tool &middot; runs in your browser</p>
+ <h1>Network analysis</h1>
+ <p class="lede">Throughflow analysis, ascendency, and structural statistics for a steady-state compartment model. Everything runs in the browser. No data leaves the page.</p>
+</div>
+<div class="wrap">
+ <div class="tool">
+
+
+<label>Compartment names, comma separated<input id="names"></label>
+<label>Flow matrix. One row per line, values separated by commas or spaces. Row i, column j is the flow from compartment i to compartment j.<textarea id="flow" rows="7"></textarea></label>
+<label>Boundary inputs<input id="input"></label>
+<label>Exports<input id="export"></label>
+<label>Respiration<input id="respiration"></label>
+<label>Storage (optional)<input id="storage"></label>
+<div class="actions"><button id="go">Analyze</button><button id="example">Load the Oyster Reef example</button></div>
+<div id="error" role="alert"></div>
+<div id="out"></div>
+<p class="note">The example is the intertidal oyster reef model of Dame and Patten (1981), Marine Ecology Progress Series 5:115-124. Statistic names follow the R package enaR (Borrett and Lau 2014).</p>
+<script src="enaflow.js"></script>
+<script>
+const EXAMPLE = {"names": ["Filter Feeders", "Microbiota", "Meiofauna", "Deposit Feeders", "Predators", "Deposited Detritus"], "flow": [[0.0, 0.0, 0.0, 0.0, 0.5135, 15.791], [0.0, 0.0, 1.206, 1.206, 0.0, 0.0], [0.0, 0.0, 0.0, 0.6609, 0.0, 4.2403], [0.0, 0.0, 0.0, 0.0, 0.1721, 1.9076], [0.0, 0.0, 0.0, 0.0, 0.0, 0.3262], [0.0, 8.1721, 7.2745, 0.6431, 0.0, 0.0]], "input": [41.47, 0.0, 0.0, 0.0, 0.0, 0.0], "export": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "respiration": [25.165, 5.76, 3.5794, 0.4303, 0.3594, 6.1759], "storage": [2000.0, 2.4121, 24.121, 16.274, 69.237, 1000.0]};
+const $ = id => document.getElementById(id);
+const nums = s => s.trim() === "" ? null : s.trim().split(/[\s,]+/).map(Number);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = v => Number.isInteger(v) ? String(v) : (Math.abs(v) >= 1000 ? v.toFixed(2) : v.toPrecision(6));
+function kv(title, obj) {
+  return "<div><h2>" + title + "</h2><table><tbody>" + Object.keys(obj).map(k =>
+    "<tr><td>" + esc(k) + '</td><td class="num">' + fmt(obj[k]) + "</td></tr>").join("") + "</tbody></table></div>";
+}
+function matrix(title, names, M) {
+  return "<h2>" + title + '</h2><div class="wrap"><table><thead><tr><th></th>' + names.map(n => "<th>" + esc(n) + "</th>").join("") +
+    "</tr></thead><tbody>" + M.map((r, i) => "<tr><th>" + esc(names[i]) + "</th>" + r.map(v => '<td class="num">' + v.toPrecision(5) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div>";
+}
+function analyze() {
+  const err = $("error"), out = $("out"); err.textContent = ""; out.innerHTML = "";
+  try {
+    const model = {
+      names: $("names").value.split(",").map(s => s.trim()).filter(Boolean),
+      flow: $("flow").value.trim().split(/\n+/).map(nums),
+      input: nums($("input").value), export: nums($("export").value), respiration: nums($("respiration").value),
+      storage: nums($("storage").value)
+    };
+    const f = Enaflow.flowAnalysis(model), a = Enaflow.ascendency(model), s = Enaflow.structure(model);
+    let html = '<div class="grid">' + kv("Flow statistics", f.stats) + kv("Ascendency", a) + kv("Structure", s) + "</div>";
+    const rt = model.storage ? Enaflow.residenceTime(model) : null;
+    html += '<h2>Throughflow' + (rt ? " and residence time" : "") + '</h2><div class="wrap"><table><thead><tr><th></th><th>throughflow</th>' +
+      (rt ? "<th>residence time</th>" : "") + "</tr></thead><tbody>" + f.names.map((n, i) => "<tr><th>" + esc(n) + '</th><td class="num">' + fmt(f.T[i]) +
+      "</td>" + (rt ? '<td class="num">' + fmt(rt[i]) + "</td>" : "") + "</tr>").join("") + "</tbody></table></div>";
+    html += matrix("Integral flow intensities N (output oriented)", f.names, f.N);
+    html += matrix("Direct flow intensities G (output oriented)", f.names, f.G);
+    out.innerHTML = html;
+  } catch (e) { err.textContent = e.message; }
+}
+$("go").addEventListener("click", analyze);
+$("example").addEventListener("click", () => {
+  $("names").value = EXAMPLE.names.join(", ");
+  $("flow").value = EXAMPLE.flow.map(r => r.join(", ")).join("\n");
+  for (const k of ["input", "export", "respiration", "storage"]) $(k).value = EXAMPLE[k].join(", ");
+  analyze();
+});
+</script>
+
+ </div>
+ <p class="foot">Version 0.1.0. Tested against its reference implementation, and not peer reviewed. The calculation
+  runs in this browser and nothing is uploaded. Check a result before relying on it. What each tool was checked
+  against is listed on the <a href="../../research.html#tools">research page</a>.</p>
+</div>
+<section class="end">
+ <div class="inr">
+  <div class="cpy">
+   <p class="lbl">Corrections</p>
+   <h2>If a result here is wrong, we want to know.</h2>
+   <p>Send the input you used and the result you expected. We check it against the reference and
+    reply with what we found.</p>
+   <ul>
+    <li>Every tool on this site has a worked example you can load.</li>
+    <li>What each one was checked against is on the research page.</li>
+   </ul>
+  </div>
+  <div class="box zi">
+   <div class="bgi"><img src="../../assets/img/glasshouse.webp" alt="" loading="lazy"></div>
+   <div class="in2">
+    <a class="btn lg" href="../../research.html#tools">All open tools <span class="ar">&rarr;</span></a>
+    <a class="btn lg lt" href="mailto:cameron@orbitalecology.com?subject=Tool%%20correction">Report an error <span class="ar">&rarr;</span></a>
+    <p class="fine">The tools estimate and account. They do not replace a dynamic model, a pilot
+     trial or engineering review of a real system.</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap ft">
+  <div>
+   <a class="wm" href="../../index.html" aria-label="Orbital Ecology">
+    <img class="mk" src="../../assets/mark-ink.png" alt="">
+    <img class="wd" src="../../assets/wordmark-ink.png" alt="Orbital Ecology"></a>
+   <p class="about">Superintelligence for living systems. Building the building blocks of
+    biological life support, from the mud to the moon.</p>
+  </div>
+  <div><h4>Products</h4>
+   <a href="../../current.html">CURRENT &middot; Aquaculture and water</a>
+   <a href="../../canopy.html">CANOPY &middot; Controlled agriculture</a>
+   <a href="../../culture.html">CULTURE &middot; Bioprocessing and bioremediation</a>
+   <a href="../../orbis.html">ORBIS &middot; Space and life support</a>
+  </div>
+  <div><h4>Company</h4>
+   <a href="../../philosophy.html">Philosophy</a>
+   <a href="../../team.html">Team</a>
+   <a href="../../company.html">About</a>
+   <a href="../../index.html#record">Validation record</a>
+   <a href="../../research.html">Research and open tools</a>
+   
+  </div>
+  <div><h4>Contact</h4>
+   <a href="mailto:cameron@orbitalecology.com">cameron@orbitalecology.com</a>
+   <a href="../../evaluation.html">Request an evaluation</a>
+   <a href="../../demo.html">Live demo</a>
+  </div>
+ </div>
+ <div class="wrap ftb">
+  <p>&copy; 2026 Orbital Ecology</p>
+  <div class="lg"><a href="../../privacy.html">Privacy</a><a href="../../terms.html">Terms</a></div>
+  <p>San Diego, California</p>
+ </div>
+</footer>
+<script src="../../assets/oe.js"></script>
+</body>
+</html>

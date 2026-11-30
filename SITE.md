@@ -296,3 +296,48 @@ TO DEPLOY
   git add -A && git commit -m "site: home, philosophy, team, demo" && git push
 Pages serves from the repo root. CNAME and .nojekyll are already in place.
 sitemap.xml has been updated with the three new URLs.
+
+RESEARCH (research.html, lab/, added November 2026)
+research.html is the open-science page: the tools, the libraries, the data and
+standards, the papers, and what each was checked against. It is generated.
+
+  python3 tools/build_research.py
+
+The catalogue lives at the top of that script. Every row carries a status and a
+"checked against" line, and the status words are defined on the page in the dark
+band. Do not promote a status without the evidence the definition asks for. The
+counts (tests, values, references) are copied by hand from the repositories:
+update AS_OF when you update them. PUBLIC_SOURCE switches the source links from
+"Request source" mail links to GitHub links. Leave it False while the
+repositories are private, or the page fills with dead links.
+
+The nav and footer are read from index.html, as build_products.py does. The
+"Research" nav link and the footer link were added to every page by hand.
+
+lab/ holds the eight browser tools, one folder each, served at /lab/<name>/.
+They are copies. The originals live in the open repositories (closedloop,
+closed-systems-designer, hydroloop, enaflow, ces-dataset, blss-benchmark).
+
+  python3 tools/sync_lab.py /path/to/closed-systems-tools
+
+That script sets each tool inside the site's own shell: the nav and footer read
+from index.html, a masthead with the same metrics as the live demo, and the
+closing block. The tool's h1 and opening line move into the masthead. The .js
+files are copied byte for byte, so the tested logic is what ships. Never edit a
+file in lab/ by hand: fix the tool in its repository, run its tests, re-sync.
+If the nav or footer changes on index.html, re-run the script.
+
+Load order on a lab page is oe.css, then the tool's own inline rules, then
+assets/lab.css. lab.css does two things. It undoes what a tool's inline rules
+do to the page (its own :root colours, body width, main width). And it dresses
+the plain elements inside .tool to match demo.html: hairline rules, card-ground
+inputs, .btn and .btn.gh button metrics, .rec table metrics. Everything in it
+is scoped to .tool or .lab, so it cannot touch the nav or footer.
+
+Two collisions to remember when a tool is added. A tool that styles `main`
+will narrow the whole page, and a tool that reuses a class name from oe.css
+(.wrap, .note, .row and .tm have all bitten) inherits that component's rules.
+lab.css resets the known ones. Look at the page after every sync.
+
+The deploy workflow copies lab/ into the site. The benchmark page links to the
+closedloop repository, which is a dead link until that repository is public.

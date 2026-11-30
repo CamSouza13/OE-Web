@@ -32,6 +32,7 @@ jobs:
           cp CNAME robots.txt sitemap.xml .nojekyll _site/
           cp engine.js domains.js samples.js presets.js demo.js _site/
           cp -r data _site/
+          cp -r lab _site/
           cp -r paper/assets _site/paper/
           cp paper/index.html _site/paper/
 

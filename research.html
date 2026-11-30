@@ -1,0 +1,206 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research · Orbital Ecology</title>
+<meta name="description" content="The methods, data and tools behind our work on closed living systems, published with what each one was checked against.">
+<link rel="canonical" href="https://orbitalecology.com/research.html">
+<meta property="og:title" content="Orbital Ecology · Research">
+<meta property="og:description" content="The methods, data and tools behind our work on closed living systems, published with what each one was checked against.">
+<meta property="og:image" content="https://orbitalecology.com/assets/share-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon-512.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/oe.css">
+<script>/* reveal-on-scroll is opt-in: if oe.js never runs, the safety timer drops the flag and every block stays visible */
+var _d=document.documentElement;_d.classList.add("js");setTimeout(function(){if(!document.querySelector(".rv.shown"))_d.classList.remove("js");},1500);</script>
+</head>
+<body>
+<header class="nav" id="nav"><div class="nv">
+ <a class="wm" href="index.html" aria-label="Orbital Ecology">
+  <img class="mk" src="assets/mark-ink.png" alt="">
+  <img class="wd" src="assets/wordmark-ink.png" alt="Orbital Ecology"></a>
+ <nav class="lk" aria-label="Primary">
+  <a class="n" href="index.html#products">Products</a>
+  <a class="n" href="philosophy.html">Philosophy</a>
+  <a class="n keep" href="demo.html">Live demo</a>
+  <a class="n" href="index.html#record">Validation</a>
+  <a class="n" href="research.html">Research</a>
+  <a class="n" href="team.html">Team</a>
+  
+  <a class="btn nav-cta" href="evaluation.html"><span class="lg2">Request an evaluation</span><span class="sm">Evaluation</span><span class="ar">&rarr;</span></a>
+ </nav>
+</div></header>
+<main class="rs">
+
+<section class="wrap phd">
+ <div class="grid">
+  <div>
+   <p class="lbl"><i></i>Research &middot; Open science</p>
+   <h1>The open record.</h1>
+   <p class="lede">The methods, data and tools behind our work on closed living systems, published
+    with what each one was checked against.</p>
+   <div class="acts">
+    <a class="btn lg" href="#tools">Open the tools <span class="ar">&rarr;</span></a>
+    <a class="btn lg gh" href="#papers">Papers <span class="ar">&rarr;</span></a>
+   </div>
+  </div>
+  <figure class="fr rv zi" style="margin:0">
+   <img src="assets/img/cupola.webp" alt="Earth seen from the cupola of the International Space Station" loading="lazy">
+  </figure>
+ </div>
+</section>
+
+<section class="wrap sec tight">
+ <div class="hd2 rv">
+  <p class="lbl">Why this page exists</p>
+  <h2 class="dbl"><b>A method nobody can run is a claim.</b> So the working parts are here to be run.</h2>
+ </div>
+ <p class="lede rv">Closed-system science is spread across agencies, farms and laboratories that rarely
+  share code or report the same quantities. We publish the pieces we needed and could not find: the
+  accounting, the reference problems, the data with its sources attached, and the tools built on them.</p>
+ <div class="nums rv">
+  <div class="c"><div class="v">12</div>
+   <p class="t">open projects across software, data, standards, teaching and hardware.</p>
+   <p class="s">Version 0.1.0 throughout</p></div>
+  <div class="c"><div class="v">511</div>
+   <p class="t">automated tests passing across the projects.</p>
+   <p class="s">As of 30 November 2026</p></div>
+  <div class="c"><div class="v">8</div>
+   <p class="t">tools that run in a browser, with nothing to install and nothing uploaded.</p>
+   <p class="s">Listed below</p></div>
+  <div class="c"><div class="v">0 / 55</div>
+   <p class="t">dataset values checked by a person against the source. The rest of this page is
+    held to the same plain accounting.</p>
+   <p class="s">Human check outstanding</p></div>
+ </div>
+</section>
+
+<section class="wrap sec tight" id="tools">
+ <div class="hd2 rv">
+  <p class="lbl">Tools</p>
+  <h2>Run them here.</h2>
+ </div>
+ <p class="lede rv">Each tool is a single page. The calculation happens in your browser and no data
+  leaves it. Every one has a worked example you can load.</p>
+ <table class="rec rv"><thead><tr><th>Status</th><th>Tool</th><th>Checked against</th><th></th></tr></thead>
+  <tbody><tr><td><span class="st2 ok">Tested</span></td><td class="nm"><b>Closure calculator</b><span>Element closure from a mass-transfer ledger, and exchange rate from a tracer decay record.</span></td><td class="ck">Budgets, closure and the decay fit match the closedloop package in 17 cross-language tests.</td><td class="go"><a href="lab/closure/">Open &rarr;</a></td></tr><tr><td><span class="st2 ok">Tested</span></td><td class="nm"><b>System designer</b><span>Steady-state balances for crew life support, recirculating aquaculture, aquaponics and hydroponics, with a printable design report.</span></td><td class="ck">Every output is compared with its reference function. Reproduces the published biofilter flow of 2,453,333 L per day (Losordo and DeLong 2015).</td><td class="go"><a href="lab/designer/">Open &rarr;</a></td></tr><tr><td><span class="st2 ok">Tested</span></td><td class="nm"><b>Nutrient manager</b><span>Uptake, days to depletion and salt corrections from two reservoir assays.</span></td><td class="ck">Solver matches SciPy on random problems. Recipes reproduce the Hoagland solution.</td><td class="go"><a href="lab/nutrients/">Open &rarr;</a></td></tr><tr><td><span class="st2 ok">Tested</span></td><td class="nm"><b>Network analysis</b><span>Throughflow, cycling and ascendency for a steady-state compartment model.</span></td><td class="ck">Published values for the oyster reef and Cone Spring models.</td><td class="go"><a href="lab/network/">Open &rarr;</a></td></tr><tr><td><span class="st2 ok">Tested</span></td><td class="nm"><b>Crop area sizing</b><span>Growing area that balances crew oxygen, carbon dioxide and food demand.</span></td><td class="ck">Stoichiometric factors match the closedloop package.</td><td class="go"><a href="lab/sizing/">Open &rarr;</a></td></tr><tr><td><span class="st2">Draft</span></td><td class="nm"><b>Reporting checklist</b><span>Score what a study reports against a minimum-information checklist, and export the record.</span></td><td class="ck">Output validates against the schemas. The checklists are version 0.1 and have one author.</td><td class="go"><a href="lab/checklist/">Open &rarr;</a></td></tr><tr><td><span class="st2 dr">Unchecked</span></td><td class="nm"><b>Closed-system dataset</b><span>55 source-tracked values from 11 sources, searchable and downloadable.</span></td><td class="ck">41 values were confirmed by a second machine read and 14 were read once. None has been checked by a person.</td><td class="go"><a href="lab/data/">Open &rarr;</a></td></tr><tr><td><span class="st2 ok">Tested</span></td><td class="nm"><b>Model benchmark</b><span>Mass-balance simulators scored on nine scenarios with exact solutions.</span></td><td class="ck">Two independent simulators pass all nine. No outside group has submitted.</td><td class="go"><a href="lab/benchmark/">Open &rarr;</a></td></tr></tbody></table>
+</section>
+
+<section class="wrap sec tight" id="software">
+ <div class="hd2 rv">
+  <p class="lbl">Software and data</p>
+  <h2>The libraries underneath.</h2>
+ </div>
+ <p class="lede rv">Python packages under the MIT licence, except enaflow, which is GPL-3.0-or-later. No default parameter value
+  ships unless it has a published source or follows from stoichiometry.</p>
+ <h3 class="grp rv">Software</h3>
+ <table class="rec rv"><thead><tr><th>Status</th><th>Package</th><th>Checked against</th><th></th></tr></thead>
+  <tbody><tr><td><span class="st2 ok">Tested</span></td><td class="nm"><b>enaflow</b><span>Flow-based ecological network analysis in Python.</span></td><td class="ck">Published values for the oyster reef and Cone Spring models. 128 tests.</td><td class="go"><a href="mailto:cameron@orbitalecology.com?subject=Source%20request:%20enaflow">Request source</a></td></tr><tr><td><span class="st2 ok">Tested</span></td><td class="nm"><b>closedloop</b><span>Element accounting, closure metrics, leak-rate fitting, a conserving simulator and a conservation audit.</span></td><td class="ck">Analytic solutions and element conservation to solver tolerance. 91 tests.</td><td class="go"><a href="mailto:cameron@orbitalecology.com?subject=Source%20request:%20closedloop">Request source</a></td></tr><tr><td><span class="st2 ok">Tested</span></td><td class="nm"><b>chamberlog</b><span>A common format for chamber and water telemetry, with a converter, operator report and ingest service.</span></td><td class="ck">Round-trip, validation and HTTP tests. No vendor importers yet. 72 tests.</td><td class="go"><a href="mailto:cameron@orbitalecology.com?subject=Source%20request:%20chamberlog">Request source</a></td></tr><tr><td><span class="st2 ok">Tested</span></td><td class="nm"><b>blss-benchmark</b><span>Reference scenarios, scoring and a leaderboard for mass-balance models.</span></td><td class="ck">Closed-form solutions, cross-checked by independent numerical integration. 41 tests.</td><td class="go"><a href="mailto:cameron@orbitalecology.com?subject=Source%20request:%20blss-benchmark">Request source</a></td></tr><tr><td><span class="st2 ok">Tested</span></td><td class="nm"><b>hydroloop</b><span>Nutrient recipes and corrections, light and energy budgets, water balance and planting schedules.</span></td><td class="ck">The Hoagland solution. Light, water and schedule modules are checked by hand calculation only. 39 tests.</td><td class="go"><a href="mailto:cameron@orbitalecology.com?subject=Source%20request:%20hydroloop">Request source</a></td></tr><tr><td><span class="st2 ok">Tested</span></td><td class="nm"><b>rasbudget</b><span>Nitrogen, oxygen, carbon dioxide, solids and feed budgets for recirculating aquaculture.</span></td><td class="ck">The worked example of Losordo and DeLong (2015). 29 tests.</td><td class="go"><a href="mailto:cameron@orbitalecology.com?subject=Source%20request:%20rasbudget">Request source</a></td></tr><tr><td><span class="st2 ok">Tested</span></td><td class="nm"><b>bioloops</b><span>Balances for algae cultures, compost mixes, anaerobic digesters and insect bioconversion.</span></td><td class="ck">The Cornell compost mixture example and the Buswell methane yield. 20 tests.</td><td class="go"><a href="mailto:cameron@orbitalecology.com?subject=Source%20request:%20bioloops">Request source</a></td></tr></tbody></table>
+ <h3 class="grp rv">Data, standards, teaching and hardware</h3>
+ <table class="rec rv"><thead><tr><th>Status</th><th>Item</th><th>Checked against</th><th></th></tr></thead>
+  <tbody><tr><td><span class="st2 dr">Unchecked</span></td><td class="nm"><b>Closed ecological system dataset</b><span>Facility and experiment values with a source, a locator and a verification level on every row.</span></td><td class="ck">Schema validator passes. 0 of 55 values checked by a person.</td><td class="go"><a href="mailto:cameron@orbitalecology.com?subject=Source%20request:%20ces-dataset">Request source</a></td></tr><tr><td><span class="st2">Draft</span></td><td class="nm"><b>Minimum-information checklists</b><span>Four draft reporting checklists: closed ecological systems, hydroponics, recirculating aquaculture and aquaponics.</span></td><td class="ck">Machine-readable schemas. Not yet reviewed by another group.</td><td class="go"><a href="mailto:cameron@orbitalecology.com?subject=Source%20request:%20ces-dataset">Request source</a></td></tr><tr><td><span class="st2 ok">Tested</span></td><td class="nm"><b>Space biogeochemistry bibliography</b><span>26 tagged references on element cycling in closed systems.</span></td><td class="ck">21 citations verified complete. 5 are marked incomplete.</td><td class="go"><a href="mailto:cameron@orbitalecology.com?subject=Source%20request:%20space-biogeochemistry-literature">Request source</a></td></tr><tr><td><span class="st2 ok">Tested</span></td><td class="nm"><b>Closed systems course</b><span>Six teaching notebooks with solutions, from element accounting to sizing.</span></td><td class="ck">Every notebook executes end to end.</td><td class="go"><a href="mailto:cameron@orbitalecology.com?subject=Source%20request:%20closed-systems-course">Request source</a></td></tr><tr><td><span class="st2">Design only</span></td><td class="nm"><b>Chamber sensor node and benchtop kit</b><span>Firmware, logger and gas-exchange analysis for a sealed chamber, with a kit design and protocol.</span></td><td class="ck">Logic tested against stand-in sensors. No hardware has been built.</td><td class="go"><a href="mailto:cameron@orbitalecology.com?subject=Source%20request:%20chamber-node">Request source</a></td></tr></tbody></table>
+ <p class="fine2 rv">The source repositories are private at present. Ask and we will send the code, the tests and the licence file for any item.</p>
+</section>
+
+<section class="stmt">
+ <div class="wrap inr">
+  <p class="lbl rv">How to read the labels</p>
+  <h2 class="rv">Tested is a narrower word than proven.</h2>
+  <p class="rv">Nothing on this page has had outside peer review, and all of it was built with
+   AI assistance and checked by the tests described here. Each label says exactly what stands behind an item, and no more.</p>
+  <ul class="rv">
+   <li><b>Tested.</b> Automated tests pass, and the row names what the item was checked against.
+    Where that is a published value or an exact solution, the row says which.</li>
+   <li><b>Draft.</b> Usable and machine-checked, and waiting on review by people outside this company.</li>
+   <li><b>Unchecked.</b> Extracted by machine. No person has compared it with the source yet.</li>
+   <li><b>Design only.</b> Written and tested in software. Never built or run as hardware.</li>
+  </ul>
+ </div>
+</section>
+
+<section class="wrap sec tight" id="papers">
+ <div class="hd2 rv">
+  <p class="lbl">Papers</p>
+  <h2>What is written down.</h2>
+ </div>
+ <p class="lede rv">There are no peer-reviewed papers from this work yet. They will be listed here
+  when they are accepted, with their data and code. Until then, this is the full list.</p>
+ <table class="rec rv"><thead><tr><th>Status</th><th>Document</th><th>What it is</th><th></th></tr></thead>
+  <tbody>
+   <tr><td><span class="st2">Company document</span></td>
+    <td class="nm"><b>Technical overview</b><span>Orbital Ecology, 2026</span></td>
+    <td class="ck">Revision 2026.08. The estimation method, the domains it covers and the evidence for it. Written by the company and not peer reviewed.</td>
+    <td class="go"><a href="paper/index.html">Read &rarr;</a></td></tr>
+   <tr><td><span class="st2">Record</span></td>
+    <td class="nm"><b>Validation record</b><span>Completed tests of the engine</span></td>
+    <td class="ck">Results against the reference models these fields use, and a held-out backtest on commercial operating history.</td>
+    <td class="go"><a href="index.html#record">Read &rarr;</a></td></tr>
+  </tbody></table>
+ <h3 class="grp rv">Citing this work</h3>
+ <p class="cite rv">Souza, Cameron. 2026. [name of the tool or package], version 0.1.0. Orbital Ecology. https://orbitalecology.com/research.html</p>
+ <p class="fine2 rv">No DOI has been issued. Cite the original source of any dataset value alongside the dataset.
+  Author record: <a class="tx" href="https://orcid.org/0009-0006-0296-3697" target="_blank" rel="noopener">ORCID 0009-0006-0296-3697</a></p>
+</section>
+
+<section class="end">
+ <div class="inr">
+  <div class="cpy rv">
+   <p class="lbl">Corrections</p>
+   <h2>If something here is wrong, we want to know.</h2>
+   <p>Send the input you used and the result you expected. We check it against the reference and
+    reply with what we found.</p>
+   <ul>
+    <li>Errors in a calculation, a source or a citation are all in scope.</li>
+    <li>A value you have checked against its source is as useful as a bug report.</li>
+    <li>If you run a simulator, the benchmark is open to your results.</li>
+   </ul>
+  </div>
+  <div class="box rv zi">
+   <div class="bgi"><img src="assets/img/glasshouse.webp" alt="" loading="lazy"></div>
+   <div class="in2">
+    <a class="btn lg" href="mailto:cameron@orbitalecology.com?subject=Research%20correction">Report an error <span class="ar">&rarr;</span></a>
+    <a class="btn lg lt" href="#tools">Open the tools <span class="ar">&rarr;</span></a>
+    <p class="fine">The tools estimate and account. They do not replace a dynamic model, a pilot
+     trial or engineering review of a real system.</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap ft">
+  <div>
+   <a class="wm" href="index.html" aria-label="Orbital Ecology">
+    <img class="mk" src="assets/mark-ink.png" alt="">
+    <img class="wd" src="assets/wordmark-ink.png" alt="Orbital Ecology"></a>
+   <p class="about">Superintelligence for living systems. Building the building blocks of
+    biological life support, from the mud to the moon.</p>
+  </div>
+  <div><h4>Products</h4>
+   <a href="current.html">CURRENT &middot; Aquaculture and water</a>
+   <a href="canopy.html">CANOPY &middot; Controlled agriculture</a>
+   <a href="culture.html">CULTURE &middot; Bioprocessing and bioremediation</a>
+   <a href="orbis.html">ORBIS &middot; Space and life support</a>
+  </div>
+  <div><h4>Company</h4>
+   <a href="philosophy.html">Philosophy</a>
+   <a href="team.html">Team</a>
+   <a href="company.html">About</a>
+   <a href="index.html#record">Validation record</a>
+   <a href="research.html">Research and open tools</a>
+   
+  </div>
+  <div><h4>Contact</h4>
+   <a href="mailto:cameron@orbitalecology.com">cameron@orbitalecology.com</a>
+   <a href="evaluation.html">Request an evaluation</a>
+   <a href="demo.html">Live demo</a>
+  </div>
+ </div>
+ <div class="wrap ftb">
+  <p>&copy; 2026 Orbital Ecology</p>
+  <div class="lg"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+  <p>San Diego, California</p>
+ </div>
+</footer>
+<script src="assets/oe.js"></script>
+</body></html>
