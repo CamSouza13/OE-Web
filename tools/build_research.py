@@ -24,7 +24,7 @@ NAV = IDX[IDX.index('<header class="nav"'):IDX.index('</header>') + len('</heade
 FOOT = IDX[IDX.index('<footer>'):IDX.index('</footer>') + len('</footer>')]
 
 AS_OF = "30 November 2026"
-PUBLIC_SOURCE = False
+PUBLIC_SOURCE = True
 GITHUB = "https://github.com/CamSouza13/"
 MAIL = "cameron@orbitalecology.com"
 
